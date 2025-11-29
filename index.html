@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HM DECOR | للأثاث وديكور MDF العصري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- إعدادات عامة ومتغيرات الألوان --- */
+        :root {
+            --primary-color: #8d6e63; /* لون بني خشبي */
+            --secondary-color: #3e2723; /* بني داكن للنصوص */
+            --accent-color: #d4af37; /* لون ذهبي للأزرار واللمسات */
+            --light-bg: #f4f1ee; /* خلفية فاتحة */
+            --white: #ffffff;
+            --dark-footer: #2c2c2c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #b39225;
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            width: 60%;
+            height: 3px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+        }
+
+        /* --- 1. رأس الصفحة (Header) --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- 2. قسم الترحيب (Hero Section) --- */
+        .hero {
+            height: 90vh;
+            /* ملاحظة: يجب استبدال الرابط أدناه بصورة حقيقية عالية الجودة لأحد أعمالك */
+            background: linear-gradient(rgba(62, 39, 35, 0.6), rgba(62, 39, 35, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px; /* لتعويض الهيدر الثابت */
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- قسم نبذة عنا (About) --- */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+            text-align: center;
+        }
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* --- 3. قسم الخدمات والمنتجات (Services/Products) --- */
+        .services {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* --- 4. قسم لماذا تختارنا (Features) --- */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .features-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .features-image {
+            flex: 1 1 400px;
+        }
+        
+        .features-image img {
+            width: 100%;
+            border-radius: 10px;
+            /* ملاحظة: استبدل الصورة أدناه بصورة لعملية التصنيع أو خامات MDF */
+            box-shadow: 20px 20px 0 var(--light-bg);
+        }
+
+        .features-content {
+            flex: 1 1 400px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .feature-item i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-left: 20px;
+            margin-top: 5px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* --- 5. قسم التواصل (Footer) --- */
+        footer {
+            background-color: var(--dark-footer);
+            color: #b3b3b3;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .footer-about .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .footer-about .footer-logo span { color: var(--accent-color); }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #b3b3b3;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-right: 5px;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            color: var(--accent-color);
+            margin-left: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* --- استجابة الشاشات (Responsive Design) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* يمكن استبدالها بقائمة منسدلة في التطوير اللاحق */
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .features-image {
+                order: 2; /* جعل الصورة تحت النص في الموبايل */
+            }
+            .features-image img {
+                box-shadow: none;
+            }
+        }
+		
+		/* --- أزرار التواصل العائمة (Floating Buttons) --- */
+        .floating-contact {
+            position: fixed;
+            bottom: 25px;
+            /* لتغيير مكان الأزرار لليسار بدلاً من اليمين، غيّر right إلى left */
+            right: 25px;
+            z-index: 1100; /* لضمان ظهورها فوق كل العناصر */
+            display: flex;
+            flex-direction: column-reverse; /* لعرض واتساب في الأسفل وجوجل فوقه */
+            gap: 15px; /* المسافة بين الزرين */
+        }
+
+        .float-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1) translateY(-5px); /* تأثير تكبير وتحريك للأعلى عند التحويم */
+        }
+
+        /* لون زر الواتساب الرسمي */
+        .whatsapp-float {
+            background-color: #25d366;
+        }
+
+        /* لون زر جوجل (يمكن استخدام لون الهوية --accent-color بدلاً منه إذا أردت) */
+        .google-float {
+            background-color: #db4437; /* لون جوجل الأحمر المميز */
+            /* أو استخدم لونك الذهبي: background-color: var(--accent-color); */
+        }
+        
+        /* تحسين للموبايل: تقليل الحجم قليلاً */
+        @media (max-width: 768px) {
+            .float-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            .floating-contact {
+                bottom: 20px;
+                right: 20px;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">HM <span>DECOR</span></a>
+            <ul class="nav-links">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#features">لماذا نحن</a></li>
+	<li><a href="gallery.html">معرض الأعمال</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+</ul>
+
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <h1>حوّل مساحتك إلى تحفة فنية مع <span>HM DECOR</span></h1>
+            <p>نحن متخصصون في تصميم وتنفيذ أرقى أنواع الأثاث والديكور الداخلي باستخدام خامات MDF عالية الجودة، لنصنع لك بيئة عصرية تناسب ذوقك الفريد.</p>
+            <a href="#services" class="btn btn-primary">اكتشف خدماتنا</a>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>لمسة HM DECOR</h2>
+            </div>
+            <p>في HM DECOR، نؤمن بأن الأثاث ليس مجرد قطع خشبية، بل هو جزء من هويتك. ندمج بين الحرفية التقليدية وتقنيات MDF الحديثة لتقديم حلول ديكور مخصصة تجمع بين الجمال، المتانة، والوظيفة العملية.</p>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>ماذا نقدم؟</h2>
+                <p>حلول متكاملة من التصميم وحتى التركيب</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>تصميم مخصص ثلاثي الأبعاد</h3>
+                    <p>نحول أفكارك إلى واقع من خلال تصميمات 3D دقيقة قبل البدء في التنفيذ لضمان رضاك التام.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-kitchen-set"></i>
+                    <h3>مطابخ MDF عصرية</h3>
+                    <p>مطابخ عملية وأنيقة مصممة بأجود أنواع الـ MDF المقاوم للرطوبة والحرارة، بتشطيبات راقية.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-door-closed"></i>
+                    <h3>خزائن وغرف ملابس</h3>
+                    <p>نصمم خزائن ملابس (Dressing Rooms) ووحدات تخزين ذكية تستغل كل زاوية في غرفتك بكفاءة.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tv"></i>
+                    <h3>وحدات تلفاز ومكتبات</h3>
+                    <p>وحدات ترفيه ومكتبات منزلية بتصاميم مودرن تضيف لمسة فخامة لغرفة المعيشة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-flex">
+                <div class="features-content">
+                    <div class="section-header" style="text-align: right;">
+                        <h2>لماذا تختار HM DECOR؟</h2>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-medal"></i>
+                        <div>
+                            <h4>جودة خامات MDF ممتازة</h4>
+                            <p>نستخدم فقط ألواح MDF عالية الكثافة والمقاومة لضمان عمر طويل لقطع الأثاث.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-palette"></i>
+                        <div>
+                            <h4>تشطيبات راقية ومتنوعة</h4>
+                            <p>خيارات واسعة من الألوان والقشرة (Veneer) والدهانات لتناسب كافة الأذواق.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>التزام دقيق بالمواعيد</h4>
+                            <p>نحترم وقتك ونسلم المشاريع في الجدول الزمني المتفق عليه دون تأخير.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                        <div>
+                            <h4>أسعار تنافسية مدروسة</h4>
+                            <p>نقدم أفضل قيمة مقابل السعر، مع ضمان الجودة العالية في التنفيذ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="features-image">
+                    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="جودة تصنيع HM DECOR">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <a href="#" class="footer-logo">HM <span>DECOR</span></a>
+                    <p>شريكك الموثوق لتحويل منزلك إلى مساحة أحلامك باستخدام أرقى ديكورات وأثاث الـ MDF العصري.</p>
+                </div>
+                <div class="footer-col footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="gallery.html" class="btn btn-primary">مشاهدة معرض أعمالنا</a>
+</li>
+                        <li><a href="#">معرض الأعمال</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col contact-info">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>90001, Tanger gomboriya, 90001</li>
+                        <li><i class="fas fa-phone"></i>07 16 26 20 00</li>
+                        <li><i class="fas fa-envelope"></i> البريد: info@hmdecor.com</li>
+                        <li><i class="fas fa-clock"></i> العمل: السبت -الاثنين- 10 م)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>PlanBجميع الحقوق محفوظة &copy; 2020 لـ HM DECOR - تصميم وتطوير</p>
+            </div>
+        </div>
+    </footer>
+
+<div class="floating-contact">
+        <a href="https://wa.me/212716262000?text=مرحباً، أستفسر عن خدمات HM DECOR" class="float-btn whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        
+        <a href="https://www.google.com/maps/place/HM+D%C3%89COR+TANGER+BUREAU/@35.7094212,-5.8040739,17z/data=!4m16!1m9!3m8!1s0xd0b81d7b87a7c8f:0x53fc12e894eca4cd!2sHM+D%C3%89COR+TANGER+BUREAU!8m2!3d35.7096041!4d-5.8069063!9m1!1b1!16s%2Fg%2F11vf55gr_0!3m5!1s0xd0b81d7b87a7c8f:0x53fc12e894eca4cd!8m2!3d35.7096041!4d-5.8069063!16s%2Fg%2F11vf55gr_0?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D" class="float-btn google-float" target="_blank" title="موقعنا على جوجل">
+            <i class="fab fa-google"></i> </a>
+    </div></body>
+</html>

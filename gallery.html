@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HM DÉCOR TANGER</title>
+
+<style>
+:root{
+  --wood-1:#f4ede6;
+  --wood-2:#b88a5c;
+  --wood-3:#8b6b47;
+  --dark:#222;
+  --light:#fff;
+  --radius:14px;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Tajawal",sans-serif;}
+body{background:var(--wood-1);color:#333;}
+
+/* HEADER */
+header{
+  background:var(--light);
+  padding:16px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+.logo{font-size:22px;font-weight:900;color:var(--wood-3);}
+
+/* MENU DESKTOP */
+nav ul{
+  display:flex;
+  gap:20px;
+  list-style:none;
+}
+nav ul li a{
+  text-decoration:none;
+  font-weight:700;
+  color:var(--wood-3);
+}
+
+/* BURGER */
+.burger{
+  width:32px;
+  height:24px;
+  display:none;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.burger span{
+  height:4px;
+  background:var(--wood-3);
+  border-radius:4px;
+}
+
+/* MOBILE MENU */
+.mobile-menu{
+  position:fixed;
+  top:0;
+  right:-260px;
+  width:260px;
+  height:100%;
+  background:#fff;
+  padding:30px;
+  transition:.3s;
+  box-shadow:-2px 0 10px rgba(0,0,0,.15);
+}
+.mobile-menu.open{right:0;}
+.mobile-menu ul{list-style:none;}
+.mobile-menu li{margin:20px 0;}
+.mobile-menu a{text-decoration:none;color:var(--wood-3);font-weight:700;}
+
+/* SECTIONS */
+section{padding:60px 20px;max-width:1100px;margin:auto;}
+.section-header h2{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:30px;
+  color:var(--wood-3);
+}
+
+/* PORTFOLIO GRID */
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+}
+.portfolio-grid img{
+  width:100%;
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:.25s;
+}
+.portfolio-grid img:hover{transform:scale(1.04);}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  visibility:hidden;
+  opacity:0;
+  transition:.25s;
+  z-index:3000;
+}
+.lightbox.open{
+  visibility:visible;
+  opacity:1;
+}
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:var(--radius);
+}
+.lightbox-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:40px;
+  color:white;
+  cursor:pointer;
+}
+
+/* CONTACT FORM */
+form{
+  background:white;
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:0 0 25px rgba(0,0,0,.1);
+}
+form label{font-weight:700;margin-bottom:4px;display:block;color:var(--wood-3);}
+form input,form textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-bottom:14px;
+  font-size:15px;
+}
+form button{
+  background:var(--wood-3);
+  color:white;
+  border:0;
+  padding:12px 20px;
+  font-weight:800;
+  border-radius:10px;
+  cursor:pointer;
+}
+#formStatus{display:none;font-weight:700;margin-top:10px;}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  background:var(--wood-3);
+  color:white;
+  margin-top:40px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav ul{display:none;}
+  .burger{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HM DÉCOR</div>
+
+  <nav>
+    <ul>
+      <li><a href="#portfolio">معرض الأعمال</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+  <div class="burger" id="burger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#portfolio">معرض الأعمال</a></li>
+    <li><a href="#contact">اتصل بنا</a></li>
+  </ul>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header"><h2>معرض الأعمال</h2></div>
+
+  <div class="portfolio-grid">
+    <img src="https://i.ibb.co/LzkcxFr8/Whats-App-Image-2025-11-29-at-01-18-59.jpg" class="p-img" alt="">
+    <img src="https://i.ibb.co/4nXJwMfZ/Whats-App-Image-2025-11-29-at-01-20-14-4.jpg" class="p-img" alt="">
+    <img src="https://i.ibb.co/1Jwh3CS0/Whats-App-Image-2025-11-29-at-01-21-17-2.jpg" class="p-img" alt="">
+    <img src="https://i.ibb.co/QvV1PrVM/Whats-App-Image-2025-11-29-at-01-21-17-1.jpg" class="p-img" alt="">
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImg" alt="">
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header"><h2>اتصل بنا</h2></div>
+
+  <form id="contactForm">
+    <label>الاسم الكامل</label>
+    <input type="text" name="name" required>
+
+    <label>رقم الهاتف</label>
+    <input type="text" name="phone" required>
+
+    <label>الرسالة</label>
+    <textarea name="message" rows="4" required></textarea>
+
+    <button type="submit">إرسال</button>
+
+    <p id="formStatus"></p>
+  </form>
+
+  <!-- GOOGLE MAP LINK -->
+  <p style="margin-top:20px;font-weight:700;color:var(--wood-3)">
+    <a href="https://www.google.com/maps/place/HM+D%C3%89COR+TANGER+BUREAU/@35.7094212,-5.8040739,17z/data=!4m16!1m9!3m8!1s0xd0b81d7b87a7c8f:0x53fc12e894eca4cd!2sHM+D%C3%89COR+TANGER+BUREAU!8m2!3d35.7096041!4d-5.8069063!9m1!1b1!16s%2Fg%2F11vf55gr_0!3m5!1s0xd0b81d7b87a7c8f:0x53fc12e894eca4cd!8m2!3d35.7096041!4d-5.8069063!16s%2Fg%2F11vf55gr_0?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" style="color:var(--wood-3);text-decoration:underline">
+      موقعنا على Google Maps
+    </a>
+  </p>
+</section>
+
+<footer>
+  © 2025 HM DÉCOR Tanger — جميع الحقوق محفوظة
+</footer>
+
+<script>
+// MOBILE MENU
+const burger = document.getElementById("burger");
+const mobileMenu = document.getElementById("mobileMenu");
+burger.onclick = ()=> mobileMenu.classList.toggle("open");
+
+// LIGHTBOX
+const imgs = document.querySelectorAll('.p-img');
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+const lbClose = document.getElementById('lightboxClose');
+
+imgs.forEach(img=>{
+  img.onclick = ()=>{
+    lb.classList.add('open');
+    lbImg.src = img.src;
+  };
+});
+lbClose.onclick = ()=> lb.classList.remove('open');
+lb.onclick = e => { if(e.target===lb) lb.classList.remove('open'); };
+
+// AJAX CONTACT FORM
+const form = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+form.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  formStatus.style.display="block";
+  formStatus.textContent="جاري الإرسال...";
+
+  const data = new FormData(form);
+
+  try{
+    const res = await fetch("send-message.php",{method:"POST",body:data});
+    formStatus.textContent = "✔️ تم إرسال الرسالة بنجاح";
+    formStatus.style.color = "green";
+    form.reset();
+  }catch(err){
+    formStatus.textContent = "❗ فشل الإرسال";
+    formStatus.style.color = "red";
+  }
+});
+</script>
+
+</body>
+</html>
